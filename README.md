@@ -12,3 +12,47 @@ Version 4.8.09037
 
 - Project Framework Version
 .NET 8.0 (Long Term Support)
+
+
+## Workflow
+
+```
+git pull origin main
+```
+
+```
+git branch branchname
+```
+
+```
+git switch branchname
+```
+
+```
+git add .
+```
+
+```
+git commit -m "message here"
+```
+
+```
+git push origin branchname
+```
+
+Then after merge
+
+```
+git pull origin main
+```
+
+```
+git branch -d branchname or git branch -D branchname
+```
+
+
+
+
+
+
+
