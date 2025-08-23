@@ -1,6 +1,8 @@
 ﻿namespace ConsoleApp
 {
-    internal class Program
+
+  
+    internal class Product
     {
         static void Main(string[] args)
         {
