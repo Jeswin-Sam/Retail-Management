@@ -1,0 +1,2 @@
+-  Not developing ability for changing category of a product as there is requirement for creating derived class's which in itself will be the category
+since each derived class have different variables in itself, it will become complicated to implement this. if we were to remove the variable category also it should be problem when loading data by "group by" category from database later on
