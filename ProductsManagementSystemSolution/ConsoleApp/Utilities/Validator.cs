@@ -1,9 +1,6 @@
-﻿using ConsoleApp.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿//For Exceptions
+using ConsoleApp.Exceptions;
+
 
 namespace ConsoleApp.Utilities
 {
@@ -23,9 +20,9 @@ namespace ConsoleApp.Utilities
                 throw new ProductUpdateException("Name cannot be 'space'");
             }
 
-            if (!char.IsLetter(name.Trim()[0]))
+            if (!char.IsLetterOrDigit(name.Trim()[0]))
             {
-                throw new ProductUpdateException("Name must start with a letter");
+                throw new ProductUpdateException("Name must start with a letter or number");
             }
 
         }

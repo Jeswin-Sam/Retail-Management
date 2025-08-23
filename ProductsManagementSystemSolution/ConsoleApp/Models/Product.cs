@@ -1,7 +1,7 @@
 ﻿// For Custom Exceptions
 using ConsoleApp.Exceptions;
 
-// For Validations
+// For Validations and Category enum
 using ConsoleApp.Utilities;
 
 
@@ -45,7 +45,7 @@ namespace ConsoleApp.Models
 
                 if (name != null)
                 {
-
+                    
                     Validator.NameCheck(name);
                     Name = name;
                 }
