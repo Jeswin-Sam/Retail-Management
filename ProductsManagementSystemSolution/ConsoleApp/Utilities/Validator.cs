@@ -1,7 +1,6 @@
 ﻿//For Exceptions
 using ConsoleApp.Exceptions;
 
-
 namespace ConsoleApp.Utilities
 {
     public static class Validator
@@ -10,21 +9,34 @@ namespace ConsoleApp.Utilities
         public static void NameCheck(string name)
         {
 
-            if (name == "")
+            if (name == null || name.Trim().Length == 0)
             {
-                throw new ProductUpdateException("Name cannot be empty");
+                throw new ProductUpdateException("Name cannot be empty or whitespaces");
             }
 
-            if (name.Trim().Length == 0)
-            {
-                throw new ProductUpdateException("Name cannot be 'space'");
-            }
 
             if (!char.IsLetterOrDigit(name.Trim()[0]))
             {
                 throw new ProductUpdateException("Name must start with a letter or number");
             }
 
+        }
+        public static void QuantityCheck(int quantity)
+        {
+
+            if (quantity< 0)
+            {
+                throw new ProductUpdateException("Quantity cannot be negative");
+            }
+
+
+        }
+        public static void PriceCheck(float price)
+        {
+            if (price<0)
+            {
+                throw new ProductUpdateException("Price cannot be negative");
+            }
         }
 
 
