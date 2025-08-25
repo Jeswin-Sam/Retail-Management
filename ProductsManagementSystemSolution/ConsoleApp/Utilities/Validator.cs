@@ -39,6 +39,15 @@ namespace ConsoleApp.Utilities
             }
         }
 
+        public static void DateCheck(DateOnly date)
+        { 
+            DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+            if (date < today)
+            {
+                throw new PastDateNotAllowedException("Date cannot be in the past");
+            }
+        }
+
 
 
     }
