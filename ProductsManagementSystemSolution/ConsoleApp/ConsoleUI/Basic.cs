@@ -39,6 +39,30 @@ namespace ConsoleApp.ConsoleUI
 
         }
 
+
+        public static void MainMenu()
+        {
+
+            heading("MAIN MENU");
+
+            Console.WriteLine("[1] Add New Product");
+            Console.WriteLine("[2] View Products");
+            Console.WriteLine("[3] Update a Product");
+            Console.WriteLine("[4] Delete a Product");
+            Console.WriteLine("[5] Restock Product");
+            Console.WriteLine("[6] Process a SALE");
+            Console.WriteLine("[7] View Report");
+            Console.WriteLine("[8] Save to FileStorage");
+            Console.WriteLine("[9] Load from FileStorage");
+
+            Console.WriteLine("[0] Exit");
+
+
+
+
+
+        }
+
         public static void heading(string text) {
 
             Console.ForegroundColor = ConsoleColor.Green;
@@ -51,7 +75,9 @@ namespace ConsoleApp.ConsoleUI
         public static bool askInput(out int userInput)
         {
 
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.Write("\nEnter Input: ");
+            Console.ResetColor();
             bool correctInput = int.TryParse(Console.ReadLine(), out userInput);
             return correctInput;
 

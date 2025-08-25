@@ -1,6 +1,5 @@
 ﻿using ConsoleApp.ConsoleUI;
 using ConsoleApp.Database;
-using ConsoleApp.Models;
 
 namespace ConsoleApp
 {
@@ -11,10 +10,12 @@ namespace ConsoleApp
         {
 
 
+
+
+            /*  Removed idea for selecting storage at start
+
             Basic.clearScrn();
             Title.show();
-
-
 
             do
             {
@@ -32,15 +33,15 @@ namespace ConsoleApp
                 if (!correctInput)
                 {
 
-                    Basic.warningTextwithClear("Input should be a digit");
+                    Basic.warningTextwithClear("Input Should be a Digit");
                     continue;
 
                 }
 
-                if(storageChoice<1 || storageChoice > 3)
+                if (storageChoice < 1 || storageChoice > 3)
                 {
 
-                    Basic.warningTextwithClear("Select a valid choice");
+                    Basic.warningTextwithClear("Select a Valid Choice");
                     continue;
 
 
@@ -51,25 +52,25 @@ namespace ConsoleApp
                     StorageChoice.choice = 1;
                     break;
                 }
-                
-                if(storageChoice == 2)
+
+                if (storageChoice == 2)
                 {
                     StorageChoice.choice = 2;
                     break;
                 }
 
 
-                if(storageChoice == 3)
+                if (storageChoice == 3)
                 {
                     Console.WriteLine("\nExiting...");
                     return;
                 }
-                
+
 
 
             } while (true);
 
-
+            */
 
 
 
@@ -85,6 +86,9 @@ namespace ConsoleApp
             do
             {
 
+                Basic.MainMenu();
+
+
                 int userInput;
                 bool correctInput = Basic.askInput(out userInput);
 
@@ -92,12 +96,22 @@ namespace ConsoleApp
                 {
 
  
-                    Basic.warningTextwithClear("Input should be a digit");
+                    Basic.warningTextwithClear("Input Should be a Digit");
                     continue;
 
                 }
 
-                if(userInput == 6)
+
+                if (userInput < 1 || userInput > 8)
+                {
+
+                    Basic.warningTextwithClear("Select a Valid Choice");
+                    continue;
+
+
+                }
+
+                if (userInput == 8)
                 {
                     Console.WriteLine("\nExiting...");
                     return;
