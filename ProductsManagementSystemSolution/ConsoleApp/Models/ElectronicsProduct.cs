@@ -13,7 +13,6 @@ namespace ConsoleApp.Models
 
         public ElectronicsProduct(string name, int quantity, float price, DateOnly warrantyDate) : base(Category.Electronics, name, quantity, price)
         {
-            //need validator here for date to make sure its not less than today
             WarrantyDate = warrantyDate;
 
         }
