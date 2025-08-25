@@ -1,5 +1,6 @@
 ﻿using ConsoleApp.ConsoleUI;
 using ConsoleApp.Database;
+using ConsoleApp.Utilities;
 
 namespace ConsoleApp
 {
@@ -9,7 +10,8 @@ namespace ConsoleApp
         static void Main(string[] args)
         {
 
-
+            DatabaseInitializer.Initialize();
+            SamUi.run();
 
 
             /*  Removed idea for selecting storage at start
@@ -80,48 +82,48 @@ namespace ConsoleApp
 
 
 
-            Basic.clearScrn();
-            Title.show();
+            //Basic.clearScrn();
+            //Title.show();
 
-            do
-            {
+            //do
+            //{
 
-                Basic.MainMenu();
+            //    Basic.MainMenu();
 
 
-                int userInput;
-                bool correctInput = Basic.askInput(out userInput);
+            //    int userInput;
+            //    bool correctInput = Basic.askInput(out userInput);
 
-                if (!correctInput)
-                {
+            //    if (!correctInput)
+            //    {
 
  
-                    Basic.warningTextwithClear("Input Should be a Digit");
-                    continue;
+            //        Basic.warningTextwithClear("Input Should be a Digit");
+            //        continue;
 
-                }
-
-
-                if (userInput < 1 || userInput > 8)
-                {
-
-                    Basic.warningTextwithClear("Select a Valid Choice");
-                    continue;
+            //    }
 
 
-                }
+            //    if (userInput < 1 || userInput > 8)
+            //    {
 
-                if (userInput == 8)
-                {
-                    Console.WriteLine("\nExiting...");
-                    return;
-                }
+            //        Basic.warningTextwithClear("Select a Valid Choice");
+            //        continue;
 
 
+            //    }
+
+            //    if (userInput == 8)
+            //    {
+            //        Console.WriteLine("\nExiting...");
+            //        return;
+            //    }
 
 
 
-            } while (true);
+
+
+            //} while (true);
 
 
             

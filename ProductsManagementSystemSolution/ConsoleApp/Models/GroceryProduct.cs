@@ -1,25 +1,15 @@
-﻿//For Category enum
-using ConsoleApp.Utilities;
-
+﻿using System;
 
 namespace ConsoleApp.Models
 {
-    internal class GroceryProduct : Product
+    public class GroceryProduct : Product
     {
-
-
-        public DateOnly ExpiryDate { get; set; }
-
-
-        public GroceryProduct(string name, int quantity, float price, DateOnly expiryDate) : base(Category.Grocery, name, quantity, price)
-        {
-            ExpiryDate = expiryDate;
-
-        }
+        public DateTime ExpiryDate { get; set; }
 
         public override string ProductDetailString()
-        {
-            return $"Expiry Date: {ExpiryDate}";
-        }
+            => $"Expires on {ExpiryDate:d}";
+
+        public override object GetSpecialDateOrNull()
+            => ExpiryDate;
     }
 }
