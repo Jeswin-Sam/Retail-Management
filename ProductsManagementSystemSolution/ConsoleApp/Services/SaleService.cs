@@ -7,28 +7,28 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp.Services
 {
-    internal class BillService
+    internal class SaleService
     {
         // todo
-        public Bill FindBillById(int BillId)
+        public Sale FindBillById(int BillId)
         {
             return null;
         }
 
         // todo
-        public List<Bill> GetAllBills()
+        public List<Sale> GetAllBills()
         {
             return null;
         }
 
         // todo
-        public void AddNewBill(Bill newBill)
+        public void AddNewBill(Sale newBill)
         {
 
         }
 
         // todo
-        public void UpdateBill(Bill updatedBill)
+        public void UpdateBill(Sale updatedBill)
         {
 
         }

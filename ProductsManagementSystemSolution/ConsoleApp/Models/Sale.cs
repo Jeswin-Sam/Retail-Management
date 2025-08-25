@@ -7,7 +7,7 @@ using ConsoleApp.Services;
 
 namespace ConsoleApp.Models
 {
-    internal class Bill
+    internal class Sale
     {
         public int Id { get; set; }
         public DateTime DateTime { get; set; }
@@ -15,7 +15,7 @@ namespace ConsoleApp.Models
         public int Quantity { get; set; }
         public float TotalAmount { get; set; }
 
-        public Bill(int productId, int quantity)
+        public Sale(int productId, int quantity)
         {
             DateTime = DateTime.Now;
              
