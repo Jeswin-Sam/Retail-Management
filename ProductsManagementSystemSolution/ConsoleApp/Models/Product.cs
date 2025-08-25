@@ -1,95 +1,72 @@
-﻿// For Custom Exceptions
-using ConsoleApp.Exceptions;
-
-// For Validations and Category enum
+﻿using ConsoleApp.Exceptions;
 using ConsoleApp.Utilities;
 
-
-
 namespace ConsoleApp.Models
-
 {
-
-    //This is the base class
-    internal abstract class Product
+    // Base class
+    internal class Product
     {
-        public int ProductId { get; set; }
-        public string Name { get; set;}
-        public Category Category { get;}
+        public int ProductId { get; private set; }
+        public string Name { get; private set; }
+        public Category Category { get; private set; }   // Immutable after creation
+        public int Quantity { get; private set; }
+        public decimal Price { get; private set; }
 
-        public int Quantity { get; set; }
-
-        public float Price { get; set; }
-
-
-        protected Product(Category category, string name, int quantity=0, float price=0.0f) {
-        
-            Category = category;
-
+        // Constructor for NEW products
+        public Product(string name, Category category, int price)
+        {
             Validator.NameCheck(name);
+
+            Category = category;
             Name = name;
-
-
-            Quantity = quantity;    //default 0
-            Price = price;  //default 0
-
+            Price = price;
+            Quantity = 0;
         }
 
-
-        public void Update(String? name = null, int? quantity=null, float? price = null)
+        // Constructor for DB/JSON loading
+        public Product(int productId, string name, Category category, int quantity, decimal price)
         {
+            ProductId = productId;
+            Name = name;
+            Category = category;   // set only once here
+            Quantity = quantity;
+            Price = price;
+        }
 
+        // Update product fields safely (except Category)
+        public void Update(string? name = null, int? quantity = null, decimal? price = null)
+        {
             try
             {
-
-
                 if (name != null)
                 {
-                    
                     Validator.NameCheck(name);
                     Name = name;
                 }
 
-                if(quantity != null)
+                if (quantity != null)
                 {
-
-                    Quantity = (int) quantity;
+                    Quantity = (int)quantity;
                 }
 
-                if(price != null)
+                if (price != null)
                 {
-                    Price = (float) price;
+                    Price = (decimal)price;
                 }
-
-
-
             }
             catch (Exception ex)
             {
-
-                throw new ProductUpdateException("Error Updating Product: "+ex);
-
+                throw new ProductUpdateException("Error Updating Product: " + ex.Message, ex);
             }
-
-
-
         }
-        //Category cannot be changed
-
-
-        // Enforcing each product to implement their own Detail string for ToString override
-        public abstract string ProductDetailString();
 
         public override string ToString()
         {
-            return ProductDetailString();
+            return $"\nId: {ProductId}" +
+                $"\nName: {Name}" +
+                $"\nCategory: {Category}" +
+                $"\nPrice: {Price}" +
+                $"\nQuantity: {Quantity}";
         }
-
-
-
-
     }
-
-
-
-    }
+}
