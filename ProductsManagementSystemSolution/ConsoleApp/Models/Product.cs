@@ -14,7 +14,9 @@ namespace ConsoleApp.Models
     internal abstract class Product
     {
         public int ProductId { get; set; }
+
         public string Name { get; set;}
+
         public Category Category { get;}
 
         public int Quantity { get; set; }
@@ -22,16 +24,18 @@ namespace ConsoleApp.Models
         public float Price { get; set; }
 
 
-        protected Product(Category category, string name, int quantity=0, float price=0.0f) {
+        protected Product(Category category, string name, int quantity, float price) {
         
             Category = category;
 
             Validator.NameCheck(name);
             Name = name;
 
+            Validator.QuantityCheck(quantity);
+            Quantity = quantity;    
 
-            Quantity = quantity;    //default 0
-            Price = price;  //default 0
+            Validator.PriceCheck(price);
+            Price = price;  
 
         }
 
@@ -52,12 +56,13 @@ namespace ConsoleApp.Models
 
                 if(quantity != null)
                 {
-
+                    Validator.QuantityCheck( (int) quantity);
                     Quantity = (int) quantity;
                 }
 
                 if(price != null)
                 {
+                    Validator.PriceCheck( (float) price );
                     Price = (float) price;
                 }
 
@@ -82,7 +87,7 @@ namespace ConsoleApp.Models
 
         public override string ToString()
         {
-            return ProductDetailString();
+            return $"ProductId: {ProductId} - Name: {Name} - Category: {Category} - Quantity: {Quantity} - Price: {Price} - " + ProductDetailString();
         }
 
 
