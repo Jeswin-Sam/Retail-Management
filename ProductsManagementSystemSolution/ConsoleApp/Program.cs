@@ -15,10 +15,9 @@ namespace ConsoleApp
             while (true)
 
             {
-                Console.WriteLine(new string('-', 40));
-                Console.WriteLine("\nMenu:");
-                Console.WriteLine("1. Add Product");
-                Console.WriteLine("2. View Products");
+                Console.WriteLine("\n------------Menu------------");
+                Console.WriteLine("1. View Products");
+                Console.WriteLine("2. Add Product");
                 Console.WriteLine("3. Update Product");
                 Console.WriteLine("4. Delete Product");
                 Console.WriteLine("5. Restock Product");
@@ -31,8 +30,8 @@ namespace ConsoleApp
                 switch (choice)
 
                 {
-                    case "1": productService.AddNewProduct(); break;
-                    case "2": productService.printAllProducts(); break;
+                    case "1": productService.PrintAllProducts(); break;
+                    case "2": productService.AddNewProduct(); break;
                     case "3": productService.UpdateProduct(); break;
                     case "4": productService.DeleteProduct(); break;
                     case "5": productService.UpdateStock(); break;

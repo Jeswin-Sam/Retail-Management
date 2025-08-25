@@ -77,31 +77,41 @@ namespace ConsoleApp.Services
         // print products
         public void printProducts(List<Product> products)
         {
-            if(products.Count == 0)
+            if (products.Count == 0)
             {
                 Console.WriteLine("\nNo products available!");
                 Console.WriteLine("Add some products first.");
                 return;
             }
             Console.WriteLine("\nProducts");
+            Console.WriteLine(new string('-', 62));
+
+            Console.WriteLine(
+                    $"| {"Id",-3} " +
+                    $"| {"Name",-15} " +
+                    $"| {"Category",-12} " +
+                    $"| {"Price",8} " +
+                    $"| {"Quantity",8} |"
+                );
             foreach (Product product in products)
             {
-                Console.WriteLine(new string('-', 52));
+                Console.WriteLine(new string('-', 62));
+
 
                 Console.WriteLine(
                     $"| {product.ProductId,-3} " +
                     $"| {product.Name,-15} " +
                     $"| {product.Category,-12} " +
-                    $"| {product.Price,3} " +
-                    $"| {product.Quantity,3} |"
+                    $"| {product.Price,8} " +
+                    $"| {product.Quantity,8} |"
                 );
             }
-            Console.WriteLine(new string('-', 52));
+            Console.WriteLine(new string('-', 62));
         }
 
 
         // print all products
-        public void printAllProducts()
+        public void PrintAllProducts()
         {
             printProducts(GetAllProducts());
         }
@@ -130,13 +140,17 @@ namespace ConsoleApp.Services
             // Get category
             Console.Write("\nEnter product category: ");
             int categoryOption = int.Parse(Console.ReadLine());
-            Category selectedCategory = (Category)availableCategories[categoryOption-1];
+            Category selectedCategory = (Category)availableCategories[categoryOption - 1];
 
             // Get Price
             Console.Write("\nEnter price: ");
             int price = int.Parse(Console.ReadLine());
 
-            Product newProduct = new Product(productName, selectedCategory, price);
+            // Get Price
+            Console.Write("\nEnter quantity: ");
+            int quantity = int.Parse(Console.ReadLine());
+
+            Product newProduct = new Product(productName, selectedCategory, price, quantity);
 
             using (var db = databaseConnection.GetConnection())
             {
@@ -164,7 +178,7 @@ namespace ConsoleApp.Services
         {
             Console.WriteLine("\nUpdate product");
 
-            printAllProducts();
+            PrintAllProducts();
 
             Console.Write("\nEnter product id to update: ");
             int productId = int.Parse(Console.ReadLine());
@@ -185,22 +199,28 @@ namespace ConsoleApp.Services
             int choice = int.Parse(Console.ReadLine());
 
 
-            switch(choice)
+            switch (choice)
             {
-                case 1: { 
-                        Console.Write("\nEnter new name: "); 
+                case 1:
+                    {
+                        Console.Write("\nEnter new name: ");
                         name = Console.ReadLine();
-                    } break;
+                    }
+                    break;
 
-                case 2: { 
-                        Console.Write("\nEnter new price: "); 
+                case 2:
+                    {
+                        Console.Write("\nEnter new price: ");
                         price = decimal.Parse(Console.ReadLine());
-                    } break;
+                    }
+                    break;
 
-                case 3: { 
-                        Console.Write("\nEnter new quantity: "); 
+                case 3:
+                    {
+                        Console.Write("\nEnter new quantity: ");
                         quantity = int.Parse(Console.ReadLine());
-                    } break;
+                    }
+                    break;
             }
 
 
@@ -231,7 +251,7 @@ namespace ConsoleApp.Services
         {
             Console.WriteLine("\nDelete product");
 
-            printAllProducts();
+            PrintAllProducts();
 
             Console.Write("\nEnter product id to delete: ");
             int productId = int.Parse(Console.ReadLine());
@@ -256,7 +276,7 @@ namespace ConsoleApp.Services
         {
             Console.WriteLine("\nUpdate stock");
 
-            printAllProducts();
+            PrintAllProducts();
 
             Console.Write("\nEnter product id to update stock: ");
             int productId = int.Parse(Console.ReadLine());
@@ -284,7 +304,7 @@ namespace ConsoleApp.Services
         internal void ProcessSale()
         {
             Console.WriteLine("\nNew Sale");
-            printAllProducts();
+            PrintAllProducts();
 
             Console.Write("\nEnter the product id to buy: ");
             int productId = int.Parse(Console.ReadLine());

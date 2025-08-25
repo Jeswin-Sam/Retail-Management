@@ -13,14 +13,14 @@ namespace ConsoleApp.Models
         public decimal Price { get; private set; }
 
         // Constructor for NEW products
-        public Product(string name, Category category, int price)
+        public Product(string name, Category category, int price, int quantity)
         {
             Validator.NameCheck(name);
 
             Category = category;
             Name = name;
             Price = price;
-            Quantity = 0;
+            Quantity = quantity;
         }
 
         // Constructor for DB/JSON loading
