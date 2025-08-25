@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ConsoleApp.Utilities
+﻿namespace ConsoleApp.Utilities
 {
 
     //If new Category is there, add into below enum
     public enum Category
     {
 
-        Electronics,
-        Grocery,
-        Clothing,
-        Book,
-        Furniture,
+        Electronics,    //WarrantyDate
+        Grocery,        //Expiry
+        Clothing,       //Size (S,M,L)
+        Book,           //Author
+        Furniture,      //Material
         Other
 
     }

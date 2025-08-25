@@ -8,19 +8,19 @@ namespace ConsoleApp.Models
     {
 
 
-        public DateTime WarrantyDate { get; set; }
+        public DateOnly WarrantyDate { get; set; }
 
 
-        public ElectronicsProduct(int productId, string name, int quantity, float price, DateTime warrantyDate) : base(productId, Category.Electronics, name, quantity, price)
+        public ElectronicsProduct(string name, int quantity, float price, DateOnly warrantyDate) : base(Category.Electronics, name, quantity, price)
         {
-
+            //need validator here for date to make sure its not less than today
             WarrantyDate = warrantyDate;
 
         }
 
         public override string ProductDetailString()
         {
-            return $"ProductId: {ProductId} - Name: {Name} - Category: {Category} - Quantity: {Quantity} - Price: {Price} - Warranty Date: {WarrantyDate}";
+            return $"Warranty Date: {WarrantyDate}";
         }
     }
 }

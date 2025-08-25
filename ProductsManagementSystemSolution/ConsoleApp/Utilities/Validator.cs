@@ -40,8 +40,6 @@ namespace ConsoleApp.Utilities
         }
 
 
-        // Add validation method for quantity check and price check (just like above method)
-
 
     }
 }
