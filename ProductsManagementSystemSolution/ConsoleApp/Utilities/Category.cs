@@ -6,8 +6,8 @@
     {
 
         Electronics,    //WarrantyDate
-        Grocery,        //Expiry
-        Clothing,       //Size (S,M,L)
+        Grocery,        //ExpiryDate
+        Clothing,       //Size(S,M,L)
         Book,           //Author
         Furniture,      //Material
         Other
