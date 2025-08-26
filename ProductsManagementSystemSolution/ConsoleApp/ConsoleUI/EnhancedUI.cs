@@ -1,4 +1,4 @@
-﻿using ConsoleApp.Services;
+using ConsoleApp.Services;
 
 namespace ConsoleApp.ConsoleUI
 {
@@ -24,12 +24,26 @@ namespace ConsoleApp.ConsoleUI
                 if (!correctInput)
                 {
                     Basic.warningTextwithClear("Input Should be a Digit");
+
+                    Borders.SingleLineBorder();
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("Press any key to continue...");
+                    Console.ResetColor();
+                    Console.ReadKey();
+
                     continue;
                 }
 
                 if (userInput < 0 || userInput > 9)
                 {
                     Basic.warningTextwithClear("Select a Valid Choice (0-9)");
+
+                    Borders.SingleLineBorder();
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine("Press any key to continue...");
+                    Console.ResetColor();
+                    Console.ReadKey();
+
                     continue;
                 }
 
@@ -71,8 +85,10 @@ namespace ConsoleApp.ConsoleUI
                     case 7:
                         Basic.heading("SALES REPORT");
                         ShowReportMenu(saleService);
+                        
                         //To remove extra from Sales report back
                         userInput = 0;
+
                         break;
 
                     case 8:
