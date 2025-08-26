@@ -1,4 +1,5 @@
 ﻿using System.Configuration;
+using ConsoleApp.ConsoleUI;
 using MySql.Data.MySqlClient;
 
 namespace ConsoleApp.Database
@@ -9,8 +10,17 @@ namespace ConsoleApp.Database
 
         public DatabaseConnection()
         {
-            connectionString = ConfigurationManager
-                .ConnectionStrings["RailwayDb"].ConnectionString;
+            try
+            {
+                connectionString = ConfigurationManager
+                    .ConnectionStrings["RailwayDb"].ConnectionString;
+            }
+            catch {
+
+                Basic.warningTextwithClear("Wrong Database Configuration");
+                Environment.Exit(1);
+
+            }
         }
 
         public MySqlConnection GetConnection()
