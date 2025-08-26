@@ -1,25 +1,15 @@
-﻿//For Category enum
-using ConsoleApp.Utilities;
-
+﻿using System;
 
 namespace ConsoleApp.Models
 {
-    internal class ElectronicsProduct : Product
+    public class ElectronicsProduct : Product
     {
-
-
-        public DateOnly WarrantyDate { get; set; }
-
-
-        public ElectronicsProduct(string name, int quantity, float price, DateOnly warrantyDate) : base(Category.Electronics, name, quantity, price)
-        {
-            WarrantyDate = warrantyDate;
-
-        }
+        public DateTime WarrantyDate { get; set; }
 
         public override string ProductDetailString()
-        {
-            return $"Warranty Date: {WarrantyDate}";
-        }
+            => $"Warranty until {WarrantyDate:d}";
+
+        public override object GetSpecialDateOrNull()
+            => WarrantyDate;
     }
 }
