@@ -1,4 +1,4 @@
-﻿//For Exceptions
+//For Exceptions
 using ConsoleApp.Exceptions;
 
 namespace ConsoleApp.Utilities
@@ -36,6 +36,15 @@ namespace ConsoleApp.Utilities
             if (price<0)
             {
                 throw new ProductUpdateException("Price cannot be negative");
+            }
+        }
+
+        public static void DateCheck(DateOnly date)
+        { 
+            DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+            if (date < today)
+            {
+                throw new PastDateNotAllowedException("Date cannot be less than today");
             }
         }
 
