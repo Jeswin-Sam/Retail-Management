@@ -14,7 +14,6 @@ namespace ConsoleApp.Repositories
                 Category.Clothing => new ClothingProduct { ProductId = id, Name = name, Price = price, Quantity = quantity, Category = category, Size = specialText },
                 Category.Book => new BookProduct { ProductId = id, Name = name, Price = price, Quantity = quantity, Category = category, Author = specialText },
                 Category.Furniture => new FurnitureProduct { ProductId = id, Name = name, Price = price, Quantity = quantity, Category = category, Material = specialText },
-                Category.Other => new OtherProduct { ProductId = id, Name = name, Price = price, Quantity = quantity, Category = category },
                 _ => throw new ArgumentException("Invalid category")
             };
         }

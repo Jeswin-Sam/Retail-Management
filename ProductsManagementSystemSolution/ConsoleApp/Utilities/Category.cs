@@ -9,8 +9,7 @@
         Grocery,        //ExpiryDate
         Clothing,       //Size (S,M,L)
         Book,           //Author
-        Furniture,      //Material
-        Other
+        Furniture      //Material
 
     }
 }

@@ -1,4 +1,5 @@
-﻿using ConsoleApp.Models;
+﻿using ConsoleApp.ConsoleUI;
+using ConsoleApp.Models;
 using ConsoleApp.Repositories;
 using ConsoleApp.Utilities;
 
@@ -16,79 +17,179 @@ namespace ConsoleApp.Services
 
         public void AddNewProduct()
         {
-            var newProduct = ProductInputHelper.CollectProductDetails();
-            repository.Insert(newProduct);
-            Console.WriteLine("\nProduct added successfully!");
+            try
+            {
+                var newProduct = ProductInputHelper.CollectProductDetails();
+                repository.Insert(newProduct);
+                Basic.successText("Product added successfully!");
+            }
+            catch (Exception ex)
+            {
+                Basic.warningText($"Error adding product: {ex.Message}");
+            }
         }
 
         public void UpdateProduct()
         {
-            PrintAllProducts();
-
-            Console.Write("\nEnter product ID to update: ");
-            int id = int.Parse(Console.ReadLine());
-
-            var product = repository.FindById(id);
-            if (product == null)
+            try
             {
-                Console.WriteLine("Product not found!");
-                return;
+                PrintAllProducts();
+
+                if (repository.GetAll().Count == 0)
+                {
+                    Basic.warningText("No products available to update!");
+                    return;
+                }
+
+                int id = Basic.askIntInput("\nEnter product ID to update");
+
+                var product = repository.FindById(id);
+                if (product == null)
+                {
+                    Basic.warningText("Product not found!");
+                    return;
+                }
+
+                Borders.SingleLineBorder();
+                Basic.infoText($"Current Product: {product.Name}");
+                Basic.infoText($"Category: {product.Category}");
+                Basic.infoText($"Price: ${product.Price}");
+                Basic.infoText($"Quantity: {product.Quantity}");
+
+                Borders.SingleLineBorder();
+                Basic.heading("WHAT TO UPDATE");
+                Console.WriteLine("[1] Name");
+                Console.WriteLine("[2] Price");
+                Console.WriteLine("[3] Quantity");
+
+                int choice = Basic.askIntInput("\nEnter choice");
+
+                switch (choice)
+                {
+                    case 1:
+                        product.Name = Basic.askStringInput("New name");
+                        break;
+                    case 2:
+                        product.Price = Basic.askDecimalInput("New price");
+                        if (product.Price < 0)
+                        {
+                            Basic.warningText("Price cannot be negative!");
+                            return;
+                        }
+                        break;
+                    case 3:
+                        product.Quantity = Basic.askIntInput("New quantity");
+                        if (product.Quantity < 0)
+                        {
+                            Basic.warningText("Quantity cannot be negative!");
+                            return;
+                        }
+                        break;
+                    default:
+                        Basic.warningText("Invalid choice!");
+                        return;
+                }
+
+                repository.Update(product);
+                Basic.successText("Product updated successfully!");
             }
-
-            Console.WriteLine(product);
-            Console.WriteLine("\nWhat do you want to update?");
-            Console.WriteLine("1. Name\n2. Price\n3. Quantity");
-            int choice = int.Parse(Console.ReadLine());
-
-            switch (choice)
+            catch (Exception ex)
             {
-                case 1: Console.Write("New name: "); product.Name = Console.ReadLine(); break;
-                case 2: Console.Write("New price: "); product.Price = decimal.Parse(Console.ReadLine()); break;
-                case 3: Console.Write("New quantity: "); product.Quantity = int.Parse(Console.ReadLine()); break;
+                Basic.warningText($"Error updating product: {ex.Message}");
             }
-
-            repository.Update(product);
-            Console.WriteLine("Product updated successfully!");
         }
 
         public void AddStock()
         {
-            PrintAllProducts();
-
-            Console.Write("\nEnter product ID to add stock: ");
-            int id = int.Parse(Console.ReadLine());
-
-            var product = repository.FindById(id);
-            if (product == null)
+            try
             {
-                Console.WriteLine("Product not found!");
-                return;
+                PrintAllProducts();
+
+                if (repository.GetAll().Count == 0)
+                {
+                    Basic.warningText("No products available to restock!");
+                    return;
+                }
+
+                int id = Basic.askIntInput("\nEnter product ID to add stock");
+
+                var product = repository.FindById(id);
+                if (product == null)
+                {
+                    Basic.warningText("Product not found!");
+                    return;
+                }
+
+                Borders.SingleLineBorder();
+                Basic.infoText($"Product: {product.Name}");
+                Basic.infoText($"Current Stock: {product.Quantity}");
+
+                int additionalQuantity = Basic.askIntInput("Enter quantity to add");
+
+                if (additionalQuantity < 0)
+                {
+                    Basic.warningText("Cannot add negative stock!");
+                    return;
+                }
+
+                product.Quantity += additionalQuantity;
+                repository.Update(product);
+
+                Basic.successText($"Stock updated successfully! New quantity: {product.Quantity}");
             }
-
-            Console.Write("Enter quantity to add: ");
-            int additionalQuantity = int.Parse(Console.ReadLine());
-
-            if (additionalQuantity < 0)
+            catch (Exception ex)
             {
-                Console.WriteLine("Invalid quantity. Cannot add negative stock.");
-                return;
+                Basic.warningText($"Error adding stock: {ex.Message}");
             }
-
-            product.Quantity += additionalQuantity; // Add to existing stock
-            repository.Update(product);
-
-            Console.WriteLine($"Stock updated successfully! New quantity: {product.Quantity}");
         }
-
 
         public void DeleteProduct()
         {
-            PrintAllProducts();
+            try
+            {
+                PrintAllProducts();
 
-            Console.Write("\nEnter product ID to delete: ");
-            int id = int.Parse(Console.ReadLine());
-            repository.Delete(id);
-            Console.WriteLine("Product deleted successfully!");
+                if (repository.GetAll().Count == 0)
+                {
+                    Basic.warningText("No products available to delete!");
+                    return;
+                }
+
+                int id = Basic.askIntInput("\nEnter product ID to delete");
+
+                var product = repository.FindById(id);
+                if (product == null)
+                {
+                    Basic.warningText("Product not found!");
+                    return;
+                }
+
+                Borders.SingleLineBorder();
+                Basic.infoText($"Product to delete: {product.Name}");
+                Basic.infoText($"Category: {product.Category}");
+                Basic.infoText($"Price: ${product.Price}");
+                Basic.infoText($"Quantity: {product.Quantity}");
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.Write("\nAre you sure you want to delete this product? (y/N): ");
+                Console.ResetColor();
+
+                string confirmation = Console.ReadLine()?.ToLower();
+
+                if (confirmation == "y" || confirmation == "yes")
+                {
+                    repository.Delete(id);
+                    Basic.successText("Product deleted successfully!");
+                }
+                else
+                {
+                    Basic.infoText("Delete operation cancelled.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Basic.warningText($"Error deleting product: {ex.Message}");
+            }
         }
     }
 }
