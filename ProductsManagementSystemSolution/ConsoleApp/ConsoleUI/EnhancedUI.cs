@@ -71,6 +71,8 @@ namespace ConsoleApp.ConsoleUI
                     case 7:
                         Basic.heading("SALES REPORT");
                         ShowReportMenu(saleService);
+                        //To remove extra from Sales report back
+                        userInput = 0;
                         break;
 
                     case 8:
