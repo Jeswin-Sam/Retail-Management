@@ -11,7 +11,9 @@ namespace ConsoleApp
         {
 
             DatabaseInitializer.Initialize();
-            SamUi.run();
+            EnhancedUI.Run();
+
+            //SamUi.run();
 
 
             /*  Removed idea for selecting storage at start
@@ -97,7 +99,7 @@ namespace ConsoleApp
             //    if (!correctInput)
             //    {
 
- 
+
             //        Basic.warningTextwithClear("Input Should be a Digit");
             //        continue;
 
@@ -126,7 +128,7 @@ namespace ConsoleApp
             //} while (true);
 
 
-            
+
 
 
         }
