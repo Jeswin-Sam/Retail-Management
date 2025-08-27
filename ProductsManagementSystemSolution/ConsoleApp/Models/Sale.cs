@@ -1,6 +1,6 @@
 ﻿namespace ConsoleApp.Models
 {
-    internal class Sale
+    public class Sale
     {
         public int Id { get; set; }
         public DateTime DateTime { get; set; }

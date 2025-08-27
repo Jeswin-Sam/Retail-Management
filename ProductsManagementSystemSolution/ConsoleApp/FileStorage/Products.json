@@ -34,5 +34,23 @@
     "Category": "Electronics",
     "Price": 1.00,
     "Quantity": 1
+  },
+  {
+    "$type": "book",
+    "Author": "Sam",
+    "ProductId": 38,
+    "Name": "test product",
+    "Category": "Book",
+    "Price": 200.00,
+    "Quantity": 20
+  },
+  {
+    "$type": "furniture",
+    "Material": "wood",
+    "ProductId": 39,
+    "Name": "test 2",
+    "Category": "Furniture",
+    "Price": 5000.00,
+    "Quantity": 5
   }
 ]

@@ -5,7 +5,7 @@ using ConsoleApp.Utilities;
 
 namespace ConsoleApp.Services
 {
-    internal class SaleService
+    public class SaleService
     {
         private readonly SaleRepository repository = new();
         private readonly ProductRepository productRepository = new();
