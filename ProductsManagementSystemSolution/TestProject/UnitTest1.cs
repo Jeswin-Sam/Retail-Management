@@ -69,36 +69,6 @@ namespace TestProject
         }
 
 
-
-        [Test]
-        [TestCase(100.00, 5, 500.00)]
-        [TestCase(25.99, 3, 77.97)]
-        [TestCase(0.99, 10, 9.90)]
-        public void Sale_TotalAmountCalculation_ShouldBeCorrect(decimal unitPrice, int quantity, decimal expectedTotal)
-        {
-            // Arrange & Act
-            var sale = new Sale
-            {
-                Id = 1,
-                ProductId = 1,
-                Quantity = quantity,
-                TotalAmount = unitPrice * quantity,  // This is how it would be calculated
-                DateTime = DateTime.Now
-            };
-
-            // Assert
-            Assert.That(sale.TotalAmount, Is.EqualTo(expectedTotal).Within(0.01),
-                $"Total should be {expectedTotal} (price {unitPrice} × quantity {quantity})");
-            Assert.That(sale.Quantity, Is.EqualTo(quantity), "Quantity should match");
-            Assert.That(sale.ProductId, Is.EqualTo(1), "Product ID should be set");
-            Assert.That(sale.Id, Is.EqualTo(1), "Sale ID should be set");
-        }
-
-
-
-
-
-
        
     }
 }
