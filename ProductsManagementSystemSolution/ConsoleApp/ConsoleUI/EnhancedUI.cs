@@ -8,6 +8,8 @@ namespace ConsoleApp.ConsoleUI
         {
             ProductService productService = new ProductService();
             SaleService saleService = new SaleService();
+            ProductsFileHandler productsFileHandler = new ProductsFileHandler();
+            SalesFileHandler salesFileHandler = new SalesFileHandler();
 
             Basic.clearScrn();
             Title.show();
@@ -93,12 +95,14 @@ namespace ConsoleApp.ConsoleUI
 
                     case 8:
                         Basic.heading("SAVE TO FILE STORAGE");
-                        Basic.warningText("File storage functionality not implemented yet.");
+                        productsFileHandler.SaveProductsToFile();
+                        salesFileHandler.SaveSalesToFile();
                         break;
 
                     case 9:
                         Basic.heading("LOAD FROM FILE STORAGE");
-                        Basic.warningText("File storage functionality not implemented yet.");
+                        productsFileHandler.LoadProductsFromFile();
+                        salesFileHandler.LoadSalesFromFile();
                         break;
 
                     case 0:

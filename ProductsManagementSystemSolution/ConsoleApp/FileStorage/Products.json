@@ -1,0 +1,38 @@
+[
+  {
+    "$type": "clothing",
+    "Size": "L",
+    "ProductId": 18,
+    "Name": "Chinos",
+    "Category": "Clothing",
+    "Price": 550.00,
+    "Quantity": 33
+  },
+  {
+    "$type": "electronics",
+    "WarrantyDate": "2026-04-26T00:00:00",
+    "ProductId": 19,
+    "Name": "Mobile Phone",
+    "Category": "Electronics",
+    "Price": 300000.00,
+    "Quantity": 8
+  },
+  {
+    "$type": "furniture",
+    "Material": "Metal",
+    "ProductId": 20,
+    "Name": "Dining Table",
+    "Category": "Furniture",
+    "Price": 6000.00,
+    "Quantity": 23
+  },
+  {
+    "$type": "electronics",
+    "WarrantyDate": "2024-09-09T00:00:00",
+    "ProductId": 21,
+    "Name": "sdew",
+    "Category": "Electronics",
+    "Price": 1.00,
+    "Quantity": 1
+  }
+]

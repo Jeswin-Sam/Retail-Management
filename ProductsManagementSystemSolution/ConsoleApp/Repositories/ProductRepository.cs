@@ -17,7 +17,7 @@ namespace ConsoleApp.Repositories
         internal Product MapReaderToProduct(MySqlDataReader reader)
         {
             var category = Enum.Parse<Category>(reader["Category"].ToString());
-            int prodId = Convert.ToInt32(reader["ProdId"]);   // changed from Id → ProdId
+            int prodId = Convert.ToInt32(reader["ProdId"]);  
             string name = reader["Name"].ToString();
             decimal price = Convert.ToDecimal(reader["Price"]);
             int quantity = Convert.ToInt32(reader["Quantity"]);
@@ -28,18 +28,18 @@ namespace ConsoleApp.Repositories
             return ProductFactory.Create(category, prodId, name, price, quantity, specialDate, specialText);
         }
 
-        public Product FindById(int id)
+        public Product FindProductById(int id)
         {
             using var db = databaseConnection.GetConnection();
             db.Open();
-            string query = "SELECT * FROM Products WHERE ProdId = @Id";   // changed to ProdId
+            string query = "SELECT * FROM Products WHERE ProdId = @Id";  
             using var cmd = new MySqlCommand(query, db);
             cmd.Parameters.AddWithValue("@Id", id);
             using var reader = cmd.ExecuteReader();
             return reader.Read() ? MapReaderToProduct(reader) : null;
         }
 
-        public List<Product> GetAll()
+        public List<Product> GetAllProducts()
         {
             var products = new List<Product>();
             using var db = databaseConnection.GetConnection();
@@ -52,7 +52,8 @@ namespace ConsoleApp.Repositories
             return products;
         }
 
-        public void Insert(Product product)
+        // For inserting by user (auto increment ProductId)
+        public void InsertProduct(Product product)
         {
             using var db = databaseConnection.GetConnection();
             db.Open();
@@ -68,7 +69,31 @@ namespace ConsoleApp.Repositories
             cmd.ExecuteNonQuery();
         }
 
-        public void Update(Product product)
+        // For restoring from JSON (preserve ProductId)
+        public void InsertProductFromFile(Product product, MySqlConnection? db = null, MySqlTransaction? tx = null)
+        {
+            var connection = db ?? databaseConnection.GetConnection();
+            if (db == null) connection.Open();
+
+            string query = @"
+        INSERT INTO Products (ProdId, Name, Price, Quantity, Category, SpecialDate, SpecialText)
+        VALUES (@ProdId, @Name, @Price, @Quantity, @Category, @SpecialDate, @SpecialText)";
+
+            using var cmd = new MySqlCommand(query, connection, tx);
+            cmd.Parameters.AddWithValue("@ProdId", product.ProductId);  // keep same ID
+            cmd.Parameters.AddWithValue("@Name", product.Name);
+            cmd.Parameters.AddWithValue("@Price", product.Price);
+            cmd.Parameters.AddWithValue("@Quantity", product.Quantity);
+            cmd.Parameters.AddWithValue("@Category", product.Category.ToString());
+            cmd.Parameters.AddWithValue("@SpecialDate", product.GetSpecialDateOrNull());
+            cmd.Parameters.AddWithValue("@SpecialText", product.GetSpecialTextOrNull());
+
+            cmd.ExecuteNonQuery();
+
+            if (db == null) connection.Close();
+        }
+
+        public void UpdateProduct(Product product)
         {
             using var db = databaseConnection.GetConnection();
             db.Open();
@@ -81,13 +106,23 @@ namespace ConsoleApp.Repositories
             cmd.ExecuteNonQuery();
         }
 
-        public void Delete(int id)
+        public void DeleteProductById(int id)
         {
             using var db = databaseConnection.GetConnection();
             db.Open();
             string query = "DELETE FROM Products WHERE ProdId = @Id"; 
             using var cmd = new MySqlCommand(query, db);
             cmd.Parameters.AddWithValue("@Id", id);
+            cmd.ExecuteNonQuery();
+        }
+
+        // For restoring data from JSON file
+        internal void DeleteAllProducts()
+        {
+            using var db = databaseConnection.GetConnection();
+            db.Open();
+            string query = "DELETE FROM Products";
+            using var cmd = new MySqlCommand(query, db);
             cmd.ExecuteNonQuery();
         }
     }

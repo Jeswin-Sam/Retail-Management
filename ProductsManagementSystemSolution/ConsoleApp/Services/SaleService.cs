@@ -1,6 +1,7 @@
 ﻿using ConsoleApp.ConsoleUI;
 using ConsoleApp.Models;
 using ConsoleApp.Repositories;
+using ConsoleApp.Utilities;
 
 namespace ConsoleApp.Services
 {
@@ -14,7 +15,7 @@ namespace ConsoleApp.Services
             try
             {
                 // Show available products first
-                var products = productRepository.GetAll();
+                var products = productRepository.GetAllProducts();
                 if (products.Count == 0)
                 {
                     Basic.warningText("No products available for sale!");
@@ -22,16 +23,18 @@ namespace ConsoleApp.Services
                 }
 
                 Basic.infoText("Available Products:");
-                Borders.SingleLineBorder();
-                foreach (var p in products.Where(x => x.Quantity > 0))
-                {
-                    Console.WriteLine($"ID: {p.ProductId} | {p.Name} | Stock: {p.Quantity} | Price: ${p.Price}");
-                }
-                Borders.SingleLineBorder();
+                ProductPrinter.Print(products);
 
-                int productId = Basic.askIntInput("Enter product ID");
+                //Borders.SingleLineBorder();
+                //foreach (var p in products.Where(x => x.Quantity > 0))
+                //{
+                //    Console.WriteLine($"ID: {p.ProductId} | {p.Name} | Stock: {p.Quantity} | Price: ${p.Price}");
+                //}
+                //Borders.SingleLineBorder();
 
-                var product = productRepository.FindById(productId);
+                int productId = Basic.askIntInput("\nEnter product ID");
+
+                var product = productRepository.FindProductById(productId);
                 if (product == null)
                 {
                     Basic.warningText("Product not found!");

@@ -17,12 +17,56 @@ namespace ConsoleApp.Repositories
             productRepository = new ProductRepository();
         }
 
+        // For normal insertt
+        internal void InsertSale(Sale s, MySqlConnection? db = null, MySqlTransaction? transaction = null)
+        {
+            var connection = db ?? databaseConnection.GetConnection();
+            if (db == null) connection.Open();
+
+            string insertQuery = @"
+        INSERT INTO Sales (ProdId, Quantity, TotalAmount, SaleDate)
+        VALUES (@ProdId, @Quantity, @TotalAmount, @SaleDate)";
+
+            using var insertCmd = new MySqlCommand(insertQuery, connection, transaction);
+            insertCmd.Parameters.AddWithValue("@ProdId", s.ProductId);
+            insertCmd.Parameters.AddWithValue("@Quantity", s.Quantity);
+            insertCmd.Parameters.AddWithValue("@TotalAmount", s.TotalAmount);
+            insertCmd.Parameters.AddWithValue("@SaleDate", s.DateTime);
+
+            insertCmd.ExecuteNonQuery();
+
+            if (db == null) connection.Close();
+        }
+
+        // For restoring from JSON (preserve SaleId & ProdId)
+        public void InsertSaleFromFile(Sale s, MySqlConnection? db = null, MySqlTransaction? tx = null)
+        {
+            var connection = db ?? databaseConnection.GetConnection();
+            if (db == null) connection.Open();
+
+            string insertQuery = @"
+        INSERT INTO Sales (SaleId, ProdId, Quantity, TotalAmount, SaleDate)
+        VALUES (@SaleId, @ProdId, @Quantity, @TotalAmount, @SaleDate)";
+
+            using var insertCmd = new MySqlCommand(insertQuery, connection, tx);
+            insertCmd.Parameters.AddWithValue("@SaleId", s.Id);  
+            insertCmd.Parameters.AddWithValue("@ProdId", s.ProductId); 
+            insertCmd.Parameters.AddWithValue("@Quantity", s.Quantity);
+            insertCmd.Parameters.AddWithValue("@TotalAmount", s.TotalAmount);
+            insertCmd.Parameters.AddWithValue("@SaleDate", s.DateTime);
+
+            insertCmd.ExecuteNonQuery();
+
+            if (db == null) connection.Close();
+        }
+
+
         // Process a sale
         public bool ProcessSale(int productId, int quantity, out decimal totalAmount)
         {
             totalAmount = 0m;
 
-            var product = productRepository.FindById(productId);
+            var product = productRepository.FindProductById(productId);
             if (product == null || quantity <= 0 || product.Quantity < quantity)
                 return false;
 
@@ -40,20 +84,23 @@ namespace ConsoleApp.Repositories
                 updateCmd.Parameters.AddWithValue("@ProdId", product.ProductId);
                 updateCmd.ExecuteNonQuery();
 
-                // Insert sale
+                // Build sale object
                 totalAmount = product.Price * quantity;
-                string insertQuery = "INSERT INTO Sales (ProdId, Quantity, TotalAmount, SaleDate) " +
-                                     "VALUES (@ProdId, @Quantity, @TotalAmount, @SaleDate)";
-                using var insertCmd = new MySqlCommand(insertQuery, db, transaction);
-                insertCmd.Parameters.AddWithValue("@ProdId", product.ProductId);
-                insertCmd.Parameters.AddWithValue("@Quantity", quantity);
-                insertCmd.Parameters.AddWithValue("@TotalAmount", totalAmount);
-                insertCmd.Parameters.AddWithValue("@SaleDate", DateTime.Now);
-                insertCmd.ExecuteNonQuery();
+                var sale = new Sale
+                {
+                    ProductId = product.ProductId,
+                    Quantity = quantity,
+                    TotalAmount = totalAmount,
+                    DateTime = DateTime.Now
+                };
+
+                // Insert new sale
+                InsertSale(sale, db, transaction);
 
                 transaction.Commit();
                 return true;
             }
+
             catch
             {
                 transaction.Rollback();
@@ -120,5 +167,15 @@ namespace ConsoleApp.Repositories
 
             return report;
         }
+
+        internal void DeleteAllSales()
+        {
+            using var db = databaseConnection.GetConnection();
+            db.Open();
+            string query = "DELETE FROM Sales";
+            using var cmd = new MySqlCommand(query, db);
+            cmd.ExecuteNonQuery();
+        }
+
     }
 }

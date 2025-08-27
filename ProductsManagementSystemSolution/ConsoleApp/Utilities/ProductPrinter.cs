@@ -12,7 +12,6 @@ namespace ConsoleApp.Utilities
                 return;
             }
 
-            Console.WriteLine("\nProducts");
             Console.WriteLine(new string('-', 100));
             Console.WriteLine(
                 $"| {"Id",-3} | {"Name",-15} | {"Category",-12} | {"Price",8} | {"Quantity",8} | {"Details",-35} |"
