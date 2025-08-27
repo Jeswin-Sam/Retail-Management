@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 namespace ConsoleApp.Repositories
 {
-    internal class ProductRepository
+    public class ProductRepository
     {
         private readonly DatabaseConnection databaseConnection;
 

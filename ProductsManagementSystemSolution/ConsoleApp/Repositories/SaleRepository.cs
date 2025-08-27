@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace ConsoleApp.Repositories
 {
-    internal class SaleRepository
+    public class SaleRepository
     {
         private readonly DatabaseConnection databaseConnection;
         private readonly ProductRepository productRepository;

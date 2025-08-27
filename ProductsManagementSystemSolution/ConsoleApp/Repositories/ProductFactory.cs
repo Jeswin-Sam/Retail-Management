@@ -3,7 +3,7 @@ using ConsoleApp.Utilities;
 
 namespace ConsoleApp.Repositories
 {
-    internal static class ProductFactory
+    public static class ProductFactory
     {
         public static Product Create(Category category, int id, string name, decimal price, int quantity, DateTime? specialDate, string specialText)
         {
