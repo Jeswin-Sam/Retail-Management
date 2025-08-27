@@ -1,4 +1,5 @@
 ﻿using ConsoleApp.ConsoleUI;
+using ConsoleApp.Exceptions;
 using ConsoleApp.Models;
 using ConsoleApp.Repositories;
 
@@ -13,6 +14,12 @@ namespace ConsoleApp.Utilities
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new ArgumentException("Product name cannot be empty!");
+            }
+
+            //Name Starting without letter or number Exception
+            if (!char.IsLetterOrDigit(name.Trim()[0]))
+            {
+                throw new ArgumentException("Name must start with a letter or number");
             }
 
             Borders.SingleLineBorder();

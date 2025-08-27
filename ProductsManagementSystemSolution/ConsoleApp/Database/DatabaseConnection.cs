@@ -19,7 +19,6 @@ namespace ConsoleApp.Database
 
                 Basic.warningTextwithClear("Wrong Database Configuration");
                 Environment.Exit(1);
-
             }
         }
 
