@@ -11,7 +11,7 @@ namespace ConsoleApp.Services
 
         public void PrintAllProducts()
         {
-            var products = repository.GetAll();
+            var products = repository.GetAllProducts();
             ProductPrinter.Print(products);
         }
 
@@ -20,7 +20,7 @@ namespace ConsoleApp.Services
             try
             {
                 var newProduct = ProductInputHelper.CollectProductDetails();
-                repository.Insert(newProduct);
+                repository.InsertProduct(newProduct);
                 Basic.successText("Product added successfully!");
             }
             catch (Exception ex)
@@ -35,7 +35,7 @@ namespace ConsoleApp.Services
             {
                 PrintAllProducts();
 
-                if (repository.GetAll().Count == 0)
+                if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to update!");
                     return;
@@ -43,7 +43,7 @@ namespace ConsoleApp.Services
 
                 int id = Basic.askIntInput("\nEnter product ID to update");
 
-                var product = repository.FindById(id);
+                var product = repository.FindProductById(id);
                 if (product == null)
                 {
                     Basic.warningText("Product not found!");
@@ -90,7 +90,7 @@ namespace ConsoleApp.Services
                         return;
                 }
 
-                repository.Update(product);
+                repository.UpdateProduct(product);
                 Basic.successText("Product updated successfully!");
             }
             catch (Exception ex)
@@ -105,7 +105,7 @@ namespace ConsoleApp.Services
             {
                 PrintAllProducts();
 
-                if (repository.GetAll().Count == 0)
+                if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to restock!");
                     return;
@@ -113,7 +113,7 @@ namespace ConsoleApp.Services
 
                 int id = Basic.askIntInput("\nEnter product ID to add stock");
 
-                var product = repository.FindById(id);
+                var product = repository.FindProductById(id);
                 if (product == null)
                 {
                     Basic.warningText("Product not found!");
@@ -133,7 +133,7 @@ namespace ConsoleApp.Services
                 }
 
                 product.Quantity += additionalQuantity;
-                repository.Update(product);
+                repository.UpdateProduct(product);
 
                 Basic.successText($"Stock updated successfully! New quantity: {product.Quantity}");
             }
@@ -149,7 +149,7 @@ namespace ConsoleApp.Services
             {
                 PrintAllProducts();
 
-                if (repository.GetAll().Count == 0)
+                if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to delete!");
                     return;
@@ -157,7 +157,7 @@ namespace ConsoleApp.Services
 
                 int id = Basic.askIntInput("\nEnter product ID to delete");
 
-                var product = repository.FindById(id);
+                var product = repository.FindProductById(id);
                 if (product == null)
                 {
                     Basic.warningText("Product not found!");
@@ -178,7 +178,7 @@ namespace ConsoleApp.Services
 
                 if (confirmation == "y" || confirmation == "yes")
                 {
-                    repository.Delete(id);
+                    repository.DeleteProductById(id);
                     Basic.successText("Product deleted successfully!");
                 }
                 else

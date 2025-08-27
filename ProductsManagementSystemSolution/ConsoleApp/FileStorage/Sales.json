@@ -1,0 +1,50 @@
+[
+  {
+    "Id": 11,
+    "DateTime": "2025-08-26T23:51:16",
+    "ProductId": 19,
+    "Product": {
+      "$type": "electronics",
+      "WarrantyDate": "2026-04-26T00:00:00",
+      "ProductId": 19,
+      "Name": "Mobile Phone",
+      "Category": "Electronics",
+      "Price": 300000.00,
+      "Quantity": 2
+    },
+    "Quantity": 2,
+    "TotalAmount": 600000.00
+  },
+  {
+    "Id": 10,
+    "DateTime": "2025-08-26T23:49:17",
+    "ProductId": 18,
+    "Product": {
+      "$type": "clothing",
+      "Size": "L",
+      "ProductId": 18,
+      "Name": "Chinos",
+      "Category": "Clothing",
+      "Price": 550.00,
+      "Quantity": 90
+    },
+    "Quantity": 90,
+    "TotalAmount": 49500.00
+  },
+  {
+    "Id": 9,
+    "DateTime": "2025-08-26T23:47:08",
+    "ProductId": 18,
+    "Product": {
+      "$type": "clothing",
+      "Size": "L",
+      "ProductId": 18,
+      "Name": "Chinos",
+      "Category": "Clothing",
+      "Price": 550.00,
+      "Quantity": 5
+    },
+    "Quantity": 5,
+    "TotalAmount": 2750.00
+  }
+]
