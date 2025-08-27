@@ -33,14 +33,13 @@ namespace ConsoleApp.Services
         {
             try
             {
-                PrintAllProducts();
 
                 if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to update!");
                     return;
                 }
-
+                PrintAllProducts();
                 int id = Basic.askIntInput("\nEnter product ID to update");
 
                 var product = repository.FindProductById(id);
@@ -103,13 +102,14 @@ namespace ConsoleApp.Services
         {
             try
             {
-                PrintAllProducts();
+                
 
                 if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to restock!");
                     return;
                 }
+                PrintAllProducts();
 
                 int id = Basic.askIntInput("\nEnter product ID to add stock");
 
@@ -147,13 +147,14 @@ namespace ConsoleApp.Services
         {
             try
             {
-                PrintAllProducts();
+               
 
                 if (repository.GetAllProducts().Count == 0)
                 {
                     Basic.warningText("No products available to delete!");
                     return;
                 }
+                PrintAllProducts();
 
                 int id = Basic.askIntInput("\nEnter product ID to delete");
 
