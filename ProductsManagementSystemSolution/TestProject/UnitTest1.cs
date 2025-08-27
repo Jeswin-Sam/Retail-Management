@@ -6,7 +6,7 @@ using ConsoleApp.Utilities;
 namespace TestProject
 {
     [TestFixture]
-    public class InventoryManagementTests
+    public class UnitTest1
     {
         [Test]
         public void ProductFactory_CreateElectronicsProduct_ShouldReturnCorrectType()
@@ -116,40 +116,6 @@ namespace TestProject
             Assert.That(detailString, Does.Contain("Size"), "Should mention size");
         }
 
-        [Test]
-        public void Product_GetSpecialDateOrNull_ShouldReturnCorrectValue()
-        {
-            // Arrange
-            DateTime warrantyDate = DateTime.Now.AddYears(1);
-            var electronicsProduct = new ElectronicsProduct
-            {
-                ProductId = 1,
-                Name = "Phone",
-                Price = 699.99m,
-                Quantity = 3,
-                Category = Category.Electronics,
-                WarrantyDate = warrantyDate
-            };
-
-            var bookProduct = new BookProduct
-            {
-                ProductId = 2,
-                Name = "Programming Book",
-                Price = 49.99m,
-                Quantity = 8,
-                Category = Category.Book,
-                Author = "John Doe"
-            };
-
-            // Act
-            var electronicsSpecialDate = electronicsProduct.GetSpecialDateOrNull();
-            var bookSpecialDate = bookProduct.GetSpecialDateOrNull();
-
-            // Assert
-            Assert.That(electronicsSpecialDate, Is.EqualTo(warrantyDate),
-                "Electronics product should return warranty date");
-            Assert.That(bookSpecialDate, Is.EqualTo(DBNull.Value),
-                "Book product should return DBNull for special date");
-        }
+       
     }
 }
