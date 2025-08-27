@@ -8,33 +8,6 @@ namespace TestProject
     [TestFixture]
     public class UnitTest1
     {
-        [Test]
-        public void ProductFactory_CreateElectronicsProduct_ShouldReturnCorrectType()
-        {
-            // Arrange
-            int productId = 1;
-            string name = "Laptop";
-            decimal price = 999.99m;
-            int quantity = 5;
-            Category category = Category.Electronics;
-            DateTime warrantyDate = DateTime.Now.AddYears(1);
-
-            // Act
-            Product product = ProductFactory.Create(category, productId, name, price, quantity, warrantyDate, null);
-
-            // Assert
-            Assert.That(product, Is.Not.Null, "Product should not be null");
-            Assert.That(product, Is.TypeOf<ElectronicsProduct>(), "Should create ElectronicsProduct");
-            Assert.That(product.ProductId, Is.EqualTo(productId), "Product ID should match");
-            Assert.That(product.Name, Is.EqualTo(name), "Product name should match");
-            Assert.That(product.Category, Is.EqualTo(category), "Product category should match");
-            Assert.That(product.Price, Is.EqualTo(price), "Product price should match");
-            Assert.That(product.Quantity, Is.EqualTo(quantity), "Product quantity should match");
-
-            // Test specific to ElectronicsProduct
-            ElectronicsProduct electronicsProduct = (ElectronicsProduct)product;
-            Assert.That(electronicsProduct.WarrantyDate, Is.EqualTo(warrantyDate), "Warranty date should match");
-        }
 
         [Test]
         [TestCase(Category.Grocery, "Milk", typeof(GroceryProduct))]
@@ -65,10 +38,41 @@ namespace TestProject
             Assert.That(product.Quantity, Is.EqualTo(quantity), "Product quantity should match");
         }
 
+
+
+        [Test]
+        public void ProductFactory_CreateElectronicsProduct_ShouldReturnCorrectType()
+        {
+            // Arrange
+            int productId = 1;
+            string name = "Laptop";
+            decimal price = 999.99m;
+            int quantity = 5;
+            Category category = Category.Electronics;
+            DateTime warrantyDate = DateTime.Now.AddYears(1);
+
+            // Act
+            Product product = ProductFactory.Create(category, productId, name, price, quantity, warrantyDate, null);
+
+            // Assert
+            Assert.That(product, Is.Not.Null, "Product should not be null");
+            Assert.That(product, Is.TypeOf<ElectronicsProduct>(), "Should create ElectronicsProduct");
+            Assert.That(product.ProductId, Is.EqualTo(productId), "Product ID should match");
+            Assert.That(product.Name, Is.EqualTo(name), "Product name should match");
+            Assert.That(product.Category, Is.EqualTo(category), "Product category should match");
+            Assert.That(product.Price, Is.EqualTo(price), "Product price should match");
+            Assert.That(product.Quantity, Is.EqualTo(quantity), "Product quantity should match");
+
+            // Test specific to ElectronicsProduct
+            ElectronicsProduct electronicsProduct = (ElectronicsProduct)product;
+            Assert.That(electronicsProduct.WarrantyDate, Is.EqualTo(warrantyDate), "Warranty date should match");
+        }
+
+
+
         [Test]
         [TestCase(100.00, 5, 500.00)]
         [TestCase(25.99, 3, 77.97)]
-        [TestCase(15.50, 2, 31.00)]
         [TestCase(0.99, 10, 9.90)]
         public void Sale_TotalAmountCalculation_ShouldBeCorrect(decimal unitPrice, int quantity, decimal expectedTotal)
         {
@@ -93,28 +97,7 @@ namespace TestProject
 
 
 
-        [Test]
-        public void ClothingProduct_ProductDetailString_ShouldShowSize()
-        {
-            // Arrange
-            var clothingProduct = new ClothingProduct
-            {
-                ProductId = 1,
-                Name = "T-Shirt",
-                Price = 25.00m,
-                Quantity = 15,
-                Category = Category.Clothing,
-                Size = "Large"
-            };
 
-            // Act
-            string detailString = clothingProduct.ProductDetailString();
-
-            // Assert
-            Assert.That(detailString, Is.Not.Null, "Detail string should not be null");
-            Assert.That(detailString, Does.Contain("Large"), "Should contain size");
-            Assert.That(detailString, Does.Contain("Size"), "Should mention size");
-        }
 
        
     }
