@@ -1,4 +1,5 @@
-﻿using ConsoleApp.Database;
+﻿using ConsoleApp.ConsoleUI;
+using ConsoleApp.Database;
 using MySql.Data.MySqlClient;
 
 namespace ConsoleApp.Utilities
@@ -10,7 +11,25 @@ namespace ConsoleApp.Utilities
             var databaseConnection = new DatabaseConnection();
 
             using var db = databaseConnection.GetConnection();
-            db.Open();
+
+
+            try
+            {
+                db.Open();
+            }
+            catch (TimeoutException ex)
+            {
+
+                Basic.warningTextwithClear("Database Connection Timeout");
+                Environment.Exit(1);
+            }
+            catch (Exception ex)
+            {
+
+                Basic.warningTextwithClear("Exception occured while connecting to DB");
+                Environment.Exit(1);
+
+            }
 
             // Products table
             string createProductsTable = @"
