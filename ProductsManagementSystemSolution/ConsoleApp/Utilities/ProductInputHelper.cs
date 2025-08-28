@@ -1,4 +1,4 @@
-﻿using ConsoleApp.ConsoleUI;
+using ConsoleApp.ConsoleUI;
 using ConsoleApp.Models;
 using ConsoleApp.Repositories;
 
@@ -42,9 +42,15 @@ namespace ConsoleApp.Utilities
             var selectedCategory = (Category)categories.GetValue(categoryOption - 1);
 
             decimal price = Basic.askDecimalInput("Enter price");
+
+            if (price == 0)
+            {
+                throw new ArgumentException("Price cannot be zero");
+            }
+
             if (price < 0)
             {
-                throw new ArgumentException("Price cannot be negative!");
+                throw new ArgumentException("Price cannot be negative");
             }
 
             int quantity = Basic.askIntInput("Enter quantity");
