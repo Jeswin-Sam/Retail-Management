@@ -1,5 +1,8 @@
 # Products Management System
 
+#### [Presentation PPT](https://docs.google.com/presentation/d/1QVZY_g15dQoDVS3FNLeuGjoeOWhM208ogZIz-PO8M5Y/)
+
+
 A console-based application to manage products in a retail store.
 
 ## Versions
